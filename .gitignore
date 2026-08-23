@@ -1,0 +1,15 @@
+# IntelliJ IDEA
+.idea/
+
+# Maven
+target/
+
+# Allure
+allure-results/
+allure-report/
+
+# Screenshots
+screenshots/
+
+# Logs
+*.log
