@@ -1,5 +1,6 @@
 package utils;
 
+import io.qameta.allure.Allure;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
@@ -26,6 +27,7 @@ public class ScreenshotUtils {
                             OutputType.FILE
                     );
 
+            // Create screenshots folder
             Path destination =
                     Paths.get(
                             "screenshots",
@@ -36,9 +38,17 @@ public class ScreenshotUtils {
                     destination.getParent()
             );
 
+            // Copy screenshot and replace existing file
             Files.copy(
                     source.toPath(),
-                    destination
+                    destination,
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING
+            );
+
+            // Attach screenshot to Allure
+            Allure.addAttachment(
+                    screenshotName,
+                    Files.newInputStream(destination)
             );
 
             return destination.toString();
